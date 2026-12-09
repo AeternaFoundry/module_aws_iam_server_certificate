@@ -9,5 +9,12 @@ resource "aws_iam_server_certificate" "iam_server_certificates" {
   path              = each.value.path
   tags              = each.value.tags
   tags_all          = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 

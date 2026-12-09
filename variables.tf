@@ -11,6 +11,8 @@ Optional:
     - path
     - tags
     - tags_all
+    - timeouts (block):
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -22,6 +24,9 @@ EOT
     path              = optional(string)
     tags              = optional(map(string))
     tags_all          = optional(map(string))
+    timeouts = optional(object({
+      delete = optional(string)
+    }))
   }))
   # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
